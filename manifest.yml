@@ -1,0 +1,67 @@
+modules:
+  confluence:macro:
+    - key: fde-intake-macro
+      title: FDE Intake
+      description: Forward-Deployed Engineer intake form for customer feedback
+      resolver:
+        function: resolver
+      config:
+        - key: jiraProjectKey
+          name: Jira Project Key
+          type: string
+          required: true
+          default: FDE
+        - key: defaultIssueType
+          name: Default Issue Type
+          type: string
+          required: false
+          default: Task
+        - key: autoRun
+          name: Auto-run triage on page update
+          type: boolean
+          required: false
+          default: false
+        - key: autoCreateTicket
+          name: Auto-create Jira ticket after triage
+          type: boolean
+          required: false
+          default: false
+        - key: labelToWatch
+          name: Confluence label to watch
+          type: string
+          required: false
+          default: fde-intake
+  function:
+    - key: resolver
+      handler: index.handler
+      src: src/index.js
+    - key: trigger-handler
+      handler: index.triggerHandler
+      src: src/index.js
+  trigger:
+    - key: page-updated
+      function: trigger-handler
+      events:
+        - avi:confluence:updated:page
+    - key: page-created
+      function: trigger-handler
+      events:
+        - avi:confluence:created:page
+
+app:
+  id: ari:cloud:ecosystem::app/[TO_BE_GENERATED]
+
+permissions:
+  scopes:
+    - read:confluence-content.all
+    - write:confluence-content
+    - read:confluence-space.summary
+    - read:confluence-props
+    - write:confluence-props
+    - read:jira-work
+    - write:jira-work
+    - storage:app
+
+  external:
+    fetch:
+      backend: []
