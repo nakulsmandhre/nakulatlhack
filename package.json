@@ -1,0 +1,18 @@
+{
+  "name": "fde-autopilot",
+  "version": "1.0.0",
+  "description": "Forward-Deployed Engineer Autopilot - Automated feedback triage and Jira issue creation",
+  "author": "Forge Team",
+  "license": "MIT",
+  "scripts": {
+    "test": "echo \"No tests yet\" && exit 0"
+  },
+  "dependencies": {
+    "@forge/api": "^4.0.0",
+    "@forge/resolver": "^1.6.0",
+    "@forge/ui": "^1.0.0"
+  },
+  "devDependencies": {
+    "@forge/cli": "^12.0.0"
+  }
+}
