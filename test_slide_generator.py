@@ -102,7 +102,7 @@ def test_end_to_end():
         assert os.path.exists(test_output), "Output file not created"
         
         # Verify content
-        with open(test_output, 'r') as f:
+        with open(test_output, 'r', encoding='utf-8') as f:
             content = f.read()
         assert 'Test' in content, "Test title not in output"
         

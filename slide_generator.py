@@ -16,7 +16,7 @@ class ResearchParser:
         self.text = text
         self.sections = []
         
-    def parse(self) -> List[Dict[str, str]]:
+    def parse(self) -> List[Dict[str, any]]:
         """Parse the research text into structured sections"""
         # Split by markdown headers or double newlines
         lines = self.text.strip().split('\n')
@@ -55,7 +55,7 @@ class ResearchParser:
 class SlideGenerator:
     """Generate slides from parsed research sections"""
     
-    def __init__(self, sections: List[Dict[str, str]]):
+    def __init__(self, sections: List[Dict[str, any]]):
         self.sections = sections
         
     def generate_html(self) -> str:
@@ -140,7 +140,8 @@ class SlideGenerator:
         markdown = "---\nmarp: true\ntheme: default\n---\n\n"
         
         for section in self.sections:
-            markdown += "# " + section['title'] + "\n\n"
+            title = section.get('title', 'Untitled')
+            markdown += "# " + title + "\n\n"
             
             if section['content']:
                 for item in section['content']:

@@ -1,1 +1,1 @@
-markdown
+# No external dependencies required - pure Python implementation
